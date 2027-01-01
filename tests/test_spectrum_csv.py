@@ -1,5 +1,4 @@
 """Tests for the spectrum CSV serializer (no AiiDA)."""
-import io
 import os
 import sys
 
@@ -48,7 +47,7 @@ def test_numpy_roundtrip():
     meta, blocks = _sample()
     text = spectrum_csv(meta, blocks)
     # the documented numpy recipe: drop comments/blanks, first row = names
-    rows = [l for l in text.splitlines() if l and not l.startswith("#")]
+    rows = [line for line in text.splitlines() if line and not line.startswith("#")]
     assert rows[0].split(",") == ["nu_minus_nuL_kHz", "nu_MHz", "intensity_total"]
     data = np.loadtxt(rows[1:], delimiter=",")
     assert data.shape == (3, 3)

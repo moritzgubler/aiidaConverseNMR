@@ -1,8 +1,14 @@
 # Docker deployment
 
-A self-contained AiiDAlab instance with the **aiida-qe-converse** (EFG/NMR) plugin,
-**Quantum ESPRESSO 7.5** and **qe-converse/qe-efg** all baked in (MPI build), plus
-automatic registration of the codes and GIPAW pseudopotentials on first start.
+A self-contained AiiDAlab development instance with the **aiida-qe-converse**
+backend, standalone quadrupolar simulator, **Quantum ESPRESSO 7.5**, and
+**qe-converse/qe-efg** baked in (MPI build), plus automatic registration of the
+codes and GIPAW pseudopotentials on first start.
+
+The NMR/EFG QE app panels are now distributed separately as
+`aiidalab-qe-converse` and are **not installed by this image**. Install that
+package separately in the image to enable the panels; restoring this as a
+combined image is deferred.
 
 ## Quick start
 
@@ -34,7 +40,8 @@ docker compose down -v        # also wipe the AiiDA profile/data volume
   (see the `FROM` line in the `Dockerfile`; re-pin with `docker buildx imagetools inspect <tag>`).
 - **MPI** Quantum ESPRESSO 7.5 (`pw.x`) + `qe-converse`/`qe-efg` (pinned commit of
   `mammasmias/QE-CONVERSE`).
-- The plugin, installed editable into the system site-packages.
+- The backend, installed editable into the system site-packages, and the
+  standalone simulator app.
 - On container start, `aiida-qe-converse-setup` registers the codes `pw-7.5`, `qe-converse`,
   `qe-efg` (MPI-enabled) and imports the `gipaw_PBE` / `gipaw_PBEsol` pseudo groups; the localhost
   computer is set to the `core.direct` scheduler.
@@ -69,9 +76,12 @@ aiida-qe-converse-setup codes --computer localhost --with-mpi \
 ```
 
 The pseudo directory defaults to `$AIIDA_QE_CONVERSE_PSEUDO_DIR`, then
-`/opt/aiida-qe-converse/pseudos`, then wherever `pip` installed the plugin's
-bundled `aiida_qe_converse_pseudos` sub-package (or the repo's `pseudos/` dir
-if running unpackaged, e.g. straight from a checkout).
+`/opt/aiida-qe-converse/pseudos`, then the package's bundled data (or the
+repository's top-level `pseudos/` directory when running from a checkout).
+
+The NMR/EFG QE app plugins are now distributed separately as
+`aiidalab-qe-converse`; install that package in the image to enable those
+features. The backend and standalone simulator can be used without it.
 
 ## Fedora / firewalld note
 

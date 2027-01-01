@@ -1,1 +1,0 @@
-"""EFG plugin results subpackage."""

@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aiida_qe_converse.data.nuclear import (
+from aiida_qe_converse.nuclear import (
     DEFAULT_NUCLEAR_DATA,
     build_efg_arrays,
     default_q_i,

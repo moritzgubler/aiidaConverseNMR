@@ -53,7 +53,7 @@ def main(inputfileName: str, protocol: str = 'moderate', pseudo_family='gipaw_PB
     print("\nSubmitting workchain...")
     workchain = submit(builder)
     print(f"Submitted EfgWorkChain with PK: {workchain.pk}")
-    print(f"\nTo monitor:")
+    print("\nTo monitor:")
     print(f"  verdi process show {workchain.pk}")
     print(f"  verdi process status {workchain.pk}")
     print(f"  verdi process report {workchain.pk}")
@@ -155,7 +155,7 @@ def retrieve_results(workchain_pk):
         except Exception:
             continue
 
-    print(f"\nCPU Hours (core-hours) breakdown:")
+    print("\nCPU Hours (core-hours) breakdown:")
     print(f"  SCF calculation:  {scf_cpu_hours:8.2f} CPU-h")
     print(f"  EFG calculation:  {efg_cpu_hours:8.2f} CPU-h")
     print(f"  {'-' * 40}")
