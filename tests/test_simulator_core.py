@@ -10,7 +10,7 @@ import pytest
 pytest.importorskip("ipywidgets")
 pytest.importorskip("plotly")
 
-from aiida_qe_converse.app_simulator import core
+from app_simulator import core
 from aiida_qe_converse.postprocessing.efg_analysis import (
     quadrupolar_parameters_from_tensor,
 )

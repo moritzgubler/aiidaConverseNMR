@@ -10,7 +10,7 @@ ipw = pytest.importorskip("ipywidgets")
 go = pytest.importorskip("plotly.graph_objects")
 pytest.importorskip("anywidget")  # plotly's FigureWidget backend
 
-from aiida_qe_converse.app_simulator.widget import QuadrupolarSimulatorWidget
+from app_simulator.widget import QuadrupolarSimulatorWidget
 
 
 @pytest.fixture

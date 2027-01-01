@@ -15,7 +15,7 @@ from aiida_qe_converse.postprocessing.quadrupolar_spectrum import (
     _transition_m_values,
     _AB,
 )
-from aiida_qe_converse.data.nuclear import larmor_frequency, default_gamma
+from aiida_qe_converse.nuclear import larmor_frequency, default_gamma
 
 
 def test_transition_count():
@@ -139,7 +139,6 @@ def test_larmor_frequency():
 
 
 def test_lebedev_method_matches_grid_shape_and_norm():
-    import numpy as np
     f1, i1 = powder_spectrum(3.0, 0.2, 1.5, 10.0, n_bins=400, method="grid")
     f2, i2 = powder_spectrum(3.0, 0.2, 1.5, 10.0, n_bins=400, method="lebedev",
                              lebedev_order=53)

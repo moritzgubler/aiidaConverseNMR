@@ -10,7 +10,7 @@
 #   * an MPI Fortran toolchain (OpenMPI + gfortran + FFTW + OpenBLAS)
 #   * Quantum ESPRESSO 7.5 (pw.x + libraries, parallel/MPI)
 #   * qe-converse / qe-efg built from the official mammasmias repo (pinned commit)
-#   * the aiida-qe-converse plugin (this repo, copied from the build context)
+#   * the aiida-qe-converse backend and standalone simulator (this repo)
 #   * a before-notebook.d hook that calls `aiida-qe-converse-setup` to register
 #     the codes (MPI-enabled) + import the GIPAW pseudos, and applies the
 #     aiidalab-base-specific localhost scheduler fix
@@ -57,7 +57,7 @@ RUN cd "$CODES" \
     && make \
     && test -x src/qe-efg.x && test -x src/qe-converse.x
 
-# --- the aiida-qe-converse plugin (build context = repo root) ---
+# --- the aiida-qe-converse backend (build context = repo root) ---
 # Install into the *system* site-packages (PIP_USER=0): the base image defaults
 # to user installs under /home/jovyan/.local, which is shadowed by the runtime
 # home volume (and, owned by root, breaks first-run home extraction).
@@ -70,11 +70,8 @@ COPY . /opt/aiida-qe-converse
 # otherwise opening the app tile 403s with "Permission denied: ...-0.ipynb".
 # Same pattern as the base image's /opt/aiidalab-home (drwsrwsr-x root:users).
 RUN chgrp -R users /opt/aiida-qe-converse && chmod -R g+w /opt/aiida-qe-converse
-# --no-build-isolation: use the image's setuptools instead of downloading one
-# from PyPI (build isolation otherwise makes this layer need working DNS,
-# which docker's default build network lacks on hosts using the
-# systemd-resolved stub resolver). All install_requires are in the base image.
-RUN PIP_USER=0 pip install --no-cache-dir --no-build-isolation -e /opt/aiida-qe-converse
+# Build isolation installs the Hatchling backend declared by pyproject.toml.
+RUN PIP_USER=0 pip install --no-cache-dir -e "/opt/aiida-qe-converse[simulator]"
 
 # Drop two bundled QE plugins broken on this dev stack (aiida-core 2.8 API drift:
 # aiida_pythonjob 'get_stack_size', old 'ResultPanel' import) -- they only spam
